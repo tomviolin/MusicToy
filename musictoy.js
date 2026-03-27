@@ -227,7 +227,7 @@ function initSynth(synthNet, piece)
     // Erase button
     eraseBtn.onclick = function ()
     {
-        stopBtn.onclick();
+        playStopBtn.onclick();
 
         if (confirm('Are you sure?'))
         {

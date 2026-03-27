@@ -106,7 +106,17 @@ function initSynth(synthNet, piece)
     sampleKit.mapSample('C4', 'samples/drum/biab_trance_kick_4.wav', 2.2);
     sampleKit.mapSample('C#4', 'samples/drum/biab_trance_snare_2.wav', 2);
     sampleKit.mapSample('D4', 'samples/drum/biab_trance_hat_6.wav', 2);
-    sampleKit.mapSample('D#4', 'samples/drum/biab_trance_clap_2.wav', 3);
+    sampleKit.mapSample('D#4', 'samples/drum/biab_trance_clap_2.wav', 1);
+    sampleKit.mapSample('E4',  'samples/3l3d3p/arpeg_synth_1bar_loop.wav', 1);
+    sampleKit.mapSample('F4',  'samples/3l3d3p/arpeg_synth_1bar_softin.wav', 1);
+    sampleKit.mapSample('F#4', 'samples/3l3d3p/arpeg_synth_1bar_upkey_loop.wav', 1);
+    sampleKit.mapSample('G4',  'samples/3l3d3p/drums_fill_1bar.wav', 1);
+    sampleKit.mapSample('G#4', 'samples/3l3d3p/drums_std_1bar.wav', 1);
+    sampleKit.mapSample('A4',  'samples/3l3d3p/intro_attack.wav', 1);
+    sampleKit.mapSample('A#4', 'samples/3l3d3p/intro_loop.wav', 1);
+    sampleKit.mapSample('B4',  'samples/3l3d3p/slap_one.wav', 1);
+    sampleKit.mapSample('C5',  'samples/3l3d3p/slap_short.wav', 1);
+    
 
     // Overdrive effect
     var overdrive = synthNet.addNode(new Overdrive());
@@ -144,7 +154,7 @@ function initSynth(synthNet, piece)
     var drumTrack = new Track(sampleKit);
     piece.addTrack(drumTrack);
 
-    piece.beatsPerMin = 137;
+    piece.beatsPerMin = 168;
     piece.beatsPerBar = 4;
     piece.noteVal = 4;
 
@@ -158,7 +168,7 @@ function initSynth(synthNet, piece)
         'C4',
         'minor pentatonic',
         2,
-        4
+        13
     );
 
     function redraw()
@@ -168,23 +178,44 @@ function initSynth(synthNet, piece)
 
     var drawInterv = undefined;
 
-    let playBtn = document.getElementById('play_btn');
-    let stopBtn = document.getElementById('stop_btn');
+    let playStopBtn = document.getElementById('play_btn');
+    //let stopBtn = document.getElementById('stop_btn');
     let eraseBtn = document.getElementById('erase_btn');
 
+    playStopBtn.focus();
+
+    
+    function togglePlayStop() {
+        setTimeout(updatePlayState, 100);
+        toggleAudio();
+    }
+    
+    function updatePlayState() {
+         if (audioIsPlaying) {
+            if (drawInterv !== undefined)
+                clearInterval(drawInterv);
+            drawInterv = setInterval(redraw, 1000/piece.beatsPerMin/Sequencer.SQRS_PER_BEAT);
+            playStopBtn.innerHTML = "<span class='stop-btn'></span>";
+            console.log('>>> Audio started');
+        } else {
+            console.log('>>> Audio stopped');
+            playStopBtn.innerHTML = "<span class='play-btn'></span>";
+            if (drawInterv !== undefined)
+                clearInterval(drawInterv);
+        }
+    }   
+
+    playStopBtn.addEventListener('click', togglePlayStop);
+
     // Play button
-    playBtn.onclick = function ()
-    {
-        stopAudio();
+    //playStopBtn.onclick = function ()
+    //{
+    //    toggleAudio();
+    //}
 
-        if (drawInterv !== undefined)
-            clearInterval(drawInterv);
-        drawInterv = setInterval(redraw, 100);
-
-        playAudio();
-    };
 
     // Stop button
+    /*
     stopBtn.onclick = function ()
     {
         stopAudio();
@@ -192,7 +223,7 @@ function initSynth(synthNet, piece)
         if (drawInterv !== undefined)
             clearInterval(drawInterv);
     };
-
+    */
     // Erase button
     eraseBtn.onclick = function ()
     {
@@ -217,6 +248,12 @@ function initSynth(synthNet, piece)
     }
 
     canvas.addEventListener("click", canvasOnClick, false);
+
+    // Resize the canvas to fit all rows (lead + drums)
+    var totalRows = sequencer.leadNotes.length + sequencer.drumNotes.length;
+    canvas.height = totalRows * Sequencer.SQR_HEIGHT;
+    // Re-acquire context because changing canvas size resets it
+    canvasCtx = canvas.getContext("2d");
 
     sequencer.draw(canvas, canvasCtx);
 }
@@ -317,7 +354,7 @@ function Sequencer(
 
                     if (this.onState === false)
                     {
-                        ctx.fillStyle = 'rgb(0, 0, 0)';
+                        ctx.fillStyle = 'rgb(0, 0, 90)';
                         ctx.fillRect(
                             this.x + Sequencer.SQR_INNER_TRIM,
                             this.y + Sequencer.SQR_INNER_TRIM,
@@ -333,13 +370,19 @@ function Sequencer(
 
             if (row < this.leadNotes.length)
             {
-                button.color = 'rgb(255,0,0)';
+                button.color = 'rgb(255,100,0)';
                 button.track = leadTrack;
                 button.note = leadNotes[this.leadNotes.length - 1 - row];
             }
+            else if (row < this.leadNotes.length + 4)
+            {
+                button.color = 'rgb(30,200,50)';
+                button.track = drumTrack;
+                button.note = drumNotes[row - this.leadNotes.length];
+            }
             else
             {
-                button.color = 'rgb(255,140,0)';
+                button.color = 'rgb(50,200,255)';
                 button.track = drumTrack;
                 button.note = drumNotes[row - this.leadNotes.length];
             }
@@ -349,7 +392,7 @@ function Sequencer(
     // If a location hash is specified
     if (location.hash !== '')
     {
-        this.parseHash(location.hash.substr(1));
+        this.parseHash(location.hash.slice(1));
 
         this.render();
     }
@@ -357,10 +400,10 @@ function Sequencer(
 
 Sequencer.SQR_WIDTH = 20;
 Sequencer.SQR_HEIGHT = 20;
-Sequencer.SQR_OUTER_TRIM = 2;
-Sequencer.SQR_INNER_TRIM = 4;
+Sequencer.SQR_OUTER_TRIM = 0; //2;
+Sequencer.SQR_INNER_TRIM = 1; //4;
 
-Sequencer.NUM_COLS = 32;
+Sequencer.NUM_COLS = 64;
 Sequencer.SQRS_PER_BEAT = 4;
 Sequencer.NUM_BEATS = Sequencer.NUM_COLS / Sequencer.SQRS_PER_BEAT;
 
@@ -382,10 +425,10 @@ Sequencer.prototype.parseHash = function (hashStr)
         {
             var bit = (code % 2) === 1;
             code >>>= 1;
-
-            this.buttons[sqrIdx].onState = bit;
-
-            sqrIdx++;
+            if (this.buttons[sqrIdx] !== undefined) {
+                this.buttons[sqrIdx].onState = bit;
+                sqrIdx++;
+            }
         }
     }
 }
@@ -540,6 +583,5 @@ Sequencer.prototype.render = function ()
             1 / Sequencer.SQRS_PER_BEAT
         );
     }
-
     location.hash = this.genHash();
 }
