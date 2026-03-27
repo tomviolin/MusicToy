@@ -114,7 +114,7 @@ function init()
         audioCtx.resume().then(function ()
         {
             console.log('audio context resumed');
-
+            audioIsPlaying = true;
             // Set the playback time on the piece to 0 (start)
             piece.setTime(0);
 
@@ -127,6 +127,7 @@ function init()
 
     stopAudio = function ()
     {
+        audioIsPlaying = false;
         // If audio is disabled, stop
         if (audioCtx === undefined)
             return;
@@ -141,10 +142,25 @@ function init()
         jsAudioNode.disconnect();
         jsAudioNode = undefined;
 
-        // Clear the drawing interval
-        //clearInterval(drawInterv);
     }
+
+    toggleAudio = function() {
+        console.log('toggleAudio() called');
+        if (audioCtx === undefined)
+            return;
+        if (jsAudioNode === undefined) {
+            playAudio();
+            return;
+        }
+        stopAudio();
+
+    }
+
+    audioIsPlaying = false;
+
+
 }
+
 
 // Attach the init function to the load event
 if (window.addEventListener)

@@ -110,4 +110,5 @@ sampleList = [
 "samples/synth/waldorf_bass10.wav",
 "samples/synth/waldorf_bass8.wav",
 "samples/synth/prophet_zap2.wav",
+"samples/3l3d3p/arpeg_synth_1bar_loop.wav"
 ];

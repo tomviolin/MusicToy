@@ -1,5 +1,6 @@
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>MusicToy</title>
     <meta name="keywords" content="music, grid, sequencer, synthesizer, samples, html5, javascript, google chrome">
     <script language="javascript" src="main.js"></script>
@@ -18,7 +19,7 @@
     <script language="javascript" src="sample-list.js"></script>
     <link rel=stylesheet href="stylesheet.css" type="text/css">
   </head>
-  <body bgcolor="#000000">
+  <body bgcolor="#000030">
 
     <a href="https://github.com/maximecb/MusicToy">
     <img style="position: absolute; top: 0; right: 0; border: 0;" src="images/forkme.png" alt="Fork me on GitHub">
@@ -31,15 +32,14 @@
     <div style="height:10px;"></div>
     <div align="center">
         <div align="center">
-          <canvas id="canvas" width=640 height=300>
+          <canvas id="canvas" width=1280 height=300>
             Your browser does not support the canvas element.
           </canvas>
         </div>
 
         <div style="margin: 6px">
-        <button id="play_btn" type="button">Play</button>
-        <button id="stop_btn" type="button">Stop</button>
-        <button id="erase_btn" type="button">Erase</button>
+        <button id="play_btn" type="button"><span class="play-btn"></span></button>
+        <button id="erase_btn" type="button">Erase</button>A
     </div>
 
     <div style="height:10px;"></div>

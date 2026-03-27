@@ -39,3 +39,45 @@ div.copyright
     font-weight: normal;
     font-size: 15px;
 }
+
+
+
+button {
+    background: lightgray;
+    border: 1px solid rgb(160,160,160);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: "Arial", sans-serif;
+    font-weight: normal;
+    font-size: 22pt;
+    height: 45pt;
+    width: 90pt;
+    color: black;
+    line-height: 35pt;
+}
+button span {
+    width: 99%; height:99%;
+    display: block;
+    text-align: center;
+}
+
+
+button .play-btn
+{
+    cursor: pointer;
+    color: green;
+}
+button .play-btn::before
+{
+    content: "▶ Play";
+}
+
+button .stop-btn
+{
+    cursor: pointer;
+    color: black;
+}   
+button .stop-btn::before
+{
+    content: "⏹ Stop";
+}
