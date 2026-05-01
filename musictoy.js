@@ -227,7 +227,7 @@ function initSynth(synthNet, piece)
     // Erase button
     eraseBtn.onclick = function ()
     {
-        playStopBtn.onclick();
+        playStopBtn.click();
 
         if (confirm('Are you sure?'))
         {
@@ -354,7 +354,11 @@ function Sequencer(
 
                     if (this.onState === false)
                     {
-                        ctx.fillStyle = 'rgb(0, 0, 90)';
+			if (Math.floor(this.x/ Sequencer.SQR_WIDTH)%4==0) {
+			    ctx.fillStyle = "rgb(50,50,50)";
+			} else {
+                            ctx.fillStyle = 'rgb(0, 0, 90)';
+			}
                         ctx.fillRect(
                             this.x + Sequencer.SQR_INNER_TRIM,
                             this.y + Sequencer.SQR_INNER_TRIM,
@@ -398,13 +402,13 @@ function Sequencer(
     }
 }
 
-Sequencer.SQR_WIDTH = 20;
+Sequencer.SQR_WIDTH = 40;
 Sequencer.SQR_HEIGHT = 20;
 Sequencer.SQR_OUTER_TRIM = 0; //2;
 Sequencer.SQR_INNER_TRIM = 1; //4;
 
-Sequencer.NUM_COLS = 64;
-Sequencer.SQRS_PER_BEAT = 4;
+Sequencer.NUM_COLS = 32;
+Sequencer.SQRS_PER_BEAT = 2;
 Sequencer.NUM_BEATS = Sequencer.NUM_COLS / Sequencer.SQRS_PER_BEAT;
 
 /**
